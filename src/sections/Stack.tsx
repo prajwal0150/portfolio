@@ -182,6 +182,7 @@ function Pit() {
       <canvas
         ref={canvas}
         className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
+        data-cursor="Drag"
         role="img"
         aria-label={`Tools I use: ${stack.balls.map((b) => b.label).join(', ')}`}
       />

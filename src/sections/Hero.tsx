@@ -31,6 +31,7 @@ function Orb() {
         e.preventDefault();
         scrollToTarget('#contact');
       }}
+      data-magnetic
       className="group relative grid size-32 place-items-center rounded-full md:size-40"
       aria-label={`${hero.orb}: jump to contact`}
     >
