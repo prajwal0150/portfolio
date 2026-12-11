@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Header } from './components/Header';
+import { Cursor } from './components/Cursor';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Build } from './sections/Build';
@@ -40,6 +41,7 @@ export default function App() {
       </main>
       <Footer />
       <div className="grain" aria-hidden />
+      <Cursor />
     </>
   );
 }
