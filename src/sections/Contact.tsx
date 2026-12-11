@@ -4,7 +4,7 @@ import { useReveal } from '../lib/hooks';
 import { scrollToTarget } from '../lib/motion';
 import { Icon } from '../components/Icon';
 
-const iconFor = (label: string) => label.toLowerCase() as 'github' | 'linkedin' | 'instagram';
+const iconFor = (label: string) => label.toLowerCase() as 'github' | 'linkedin' | 'instagram' | 'facebook';
 
 export function Contact() {
   const ref = useReveal<HTMLElement>();
@@ -52,8 +52,8 @@ export function Contact() {
           </div>
         </div>
 
-        <ul data-reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          <li className="bg-bg">
+        <ul data-reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          <li className="bg-bg sm:col-span-2 lg:col-span-1">
             <a href={person.phoneHref} className="group flex h-full items-center justify-between gap-4 p-6 hover:bg-surface">
               <span>
                 <span className="label block">Phone</span>

@@ -108,7 +108,14 @@ function Pit() {
             ctx.fillStyle = '#2ee6c5';
             ctx.fill();
             ctx.fillStyle = '#04110e';
-            ctx.font = `800 ${Math.round(x.r * 0.46)}px "Mona Sans", sans-serif`;
+            // Shrink long labels ("Payments") so they always sit inside the ball.
+            let size = x.r * 0.46;
+            ctx.font = `800 ${size}px "Mona Sans", sans-serif`;
+            const fit = (x.r * 1.6) / ctx.measureText(x.b.label).width;
+            if (fit < 1) {
+              size *= fit;
+              ctx.font = `800 ${size}px "Mona Sans", sans-serif`;
+            }
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(x.b.label, 0, 1);
@@ -196,7 +203,7 @@ export function Stack() {
         <div data-reveal className="mt-12">
           <Pit />
         </div>
-        <dl className="mt-12 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-12 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {stack.groups.map((g) => (
             <div key={g.name} data-reveal className="border-t border-line pt-4">
               <dt className="label">{g.name}</dt>
