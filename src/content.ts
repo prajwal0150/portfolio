@@ -37,8 +37,8 @@ export const about = {
   sign: 'Speaks Nepali, English and Hindi.',
   photo: '/images/profile.jpeg',
   timeline: [
-    { when: 'Work', what: 'Hunchha Digital Agency', note: 'Built OfferHub, the deal discovery platform' },
-    { when: '2023 to now', what: 'BSc (Hons) Computing', note: 'Itahari International College, 2nd year' },
+    { when: 'Previously', what: 'Hunchha Digital Agency', note: 'Built OfferHub, the deal discovery platform' },
+    { when: '2023 to now', what: 'BSc (Hons) Computing', note: 'Itahari International College, final year' },
     { when: '2021 to 2023', what: '+2 Mass Communication', note: 'Alpha International Model College' },
   ],
 };
@@ -191,6 +191,8 @@ export const stack = {
     { label: 'Payments', tier: 3 },
     { label: 'Maps', tier: 3 },
     { label: 'Canva', tier: 3 },
+    { label: 'CapCut', tier: 3 },
+    { label: 'Marketing', tier: 3 },
   ] as Ball[],
   groups: [
     { name: 'Frontend', items: 'React · TypeScript · Redux Toolkit · Tailwind CSS · Three.js · GSAP' },
@@ -199,6 +201,7 @@ export const stack = {
     { name: 'Data', items: 'MongoDB · Mongoose · MySQL · Cloudinary · Python · Pandas' },
     { name: 'Hardware', items: 'Arduino · C++ · Sensors · Servo control · MQTT' },
     { name: 'Design', items: 'Figma · Canva · UI/UX · Wireframing · Prototyping' },
+    { name: 'Marketing', items: 'Digital marketing · Video editing (CapCut) · Canva graphics · Email campaigns' },
     { name: 'Ship', items: 'Git · GitHub · Postman · Vercel · Netlify · Render · Linux' },
   ],
 };
