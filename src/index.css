@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/mona-sans-latin.woff2') format('woff2-variations');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/mona-sans-latin-ext.woff2') format('woff2-variations');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Aqua preset: accent teal, signal periwinkle, ice gold, on near-black. */
+@theme {
+  --color-bg: #07080b;
+  --color-surface: #0d1015;
+  --color-raise: #131820;
+  --color-ink: #e8ecf1;
+  --color-muted: #9aa3b2;
+  --color-dim: #5f6878;
+  --color-line: #1e242e;
+  --color-accent: #2ee6c5;
+  --color-accent-deep: #0f8f7a;
+  --color-signal: #8b9cff;
+  --color-ice: #ffd36e;
+
+  --font-sans: 'Mona Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .display {
+    font-weight: 860;
+    font-stretch: 125%;
+    letter-spacing: -0.035em;
+    line-height: 0.86;
+  }
+  .wide {
+    font-stretch: 125%;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .section {
+    position: relative;
+    padding-block: clamp(5rem, 12vw, 9rem);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .shell {
+    max-width: 90rem;
+    margin-inline: auto;
+  }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in oklab, var(--color-ink) 35%, transparent);
+  }
+  .glass {
+    background: color-mix(in oklab, var(--color-surface) 70%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in oklab, white 9%, transparent);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition:
+      transform 0.25s var(--ease-out-expo),
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.3s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: #04110e;
+    box-shadow: 0 10px 40px -12px color-mix(in oklab, var(--color-accent) 70%, transparent);
+  }
+  .btn-accent:hover {
+    box-shadow: 0 14px 50px -10px color-mix(in oklab, var(--color-accent) 90%, transparent);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    border-color: color-mix(in oklab, var(--color-accent) 60%, transparent);
+    color: var(--color-accent);
+  }
+  .link-u {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+    transition: background-size 0.35s var(--ease-out-expo), color 0.2s;
+  }
+  .link-u:hover {
+    background-size: 100% 1px;
+    color: var(--color-accent);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: #04110e;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Film grain on top of everything; pointer-transparent. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(5) infinite;
+}
+@keyframes grain {
+  0% { background-position: 0 0; }
+  25% { background-position: -48px 32px; }
+  50% { background-position: 32px -48px; }
+  75% { background-position: -32px -16px; }
+  100% { background-position: 16px 48px; }
+}
+
+/* Mobile / reduced-motion hero: a CSS-only board with pulsing traces. */
+.board-fallback {
+  background:
+    radial-gradient(60% 50% at 60% 55%, color-mix(in oklab, var(--color-accent) 18%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 25% 30%, color-mix(in oklab, var(--color-signal) 14%, transparent), transparent 70%);
+}
+.board-fallback img {
+  animation: board-glow 4s ease-in-out infinite;
+}
+@keyframes board-glow {
+  0%, 100% { filter: brightness(0.9) saturate(1); }
+  50% { filter: brightness(1.15) saturate(1.2); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--dur, 40s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain { display: none; }
+}
