@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 
 const slugs = ['react','nodedotjs','express','mongodb','typescript','javascript','tailwindcss','git',
   'redux','mysql','socketdotio','cloudinary','vercel','render','postman','arduino','cplusplus',
-  'openjdk','python','threedotjs','greensock'];
+  'openjdk','python','threedotjs','greensock','figma','leaflet'];
 const all = Object.values(si).filter((v) => v && typeof v === 'object' && 'slug' in v);
 const out = {};
 for (const s of slugs) {

@@ -17,6 +17,7 @@ export const links = [
   { label: 'GitHub', href: 'https://github.com/prajwal0150', handle: 'prajwal0150', hero: true },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/prajwal-rai17975a3b3', handle: 'prajwal-rai', hero: true },
   { label: 'Instagram', href: 'https://instagram.com/prajwalrai724', handle: '@prajwalrai724', hero: false },
+  { label: 'Facebook', href: 'https://facebook.com/prajwal.raee.12', handle: 'prajwal.raee.12', hero: false },
 ];
 
 export const hero = {
@@ -179,19 +180,26 @@ export const stack = {
     { label: 'Python', icon: 'python', tier: 2 },
     { label: 'Three.js', icon: 'threedotjs', tier: 2 },
     { label: 'GSAP', icon: 'greensock', tier: 2 },
+    { label: 'Figma', icon: 'figma', tier: 2 },
+    { label: 'Leaflet', icon: 'leaflet', tier: 2 },
     { label: 'JWT', tier: 3 },
     { label: 'REST', tier: 3 },
     { label: 'eSewa', tier: 3 },
     { label: 'MQTT', tier: 3 },
     { label: 'Zod', tier: 3 },
     { label: 'IoT', tier: 3 },
+    { label: 'Payments', tier: 3 },
+    { label: 'Maps', tier: 3 },
+    { label: 'Canva', tier: 3 },
   ] as Ball[],
   groups: [
     { name: 'Frontend', items: 'React · TypeScript · Redux Toolkit · Tailwind CSS · Three.js · GSAP' },
     { name: 'Backend', items: 'Node.js · Express · REST · JWT · Socket.IO · Zod · Java Servlets' },
+    { name: 'Integrations', items: 'Payment integration (eSewa) · Map integration (Leaflet) · Cloudinary media · Real-time sockets · Role-based auth' },
     { name: 'Data', items: 'MongoDB · Mongoose · MySQL · Cloudinary · Python · Pandas' },
     { name: 'Hardware', items: 'Arduino · C++ · Sensors · Servo control · MQTT' },
-    { name: 'Ship', items: 'Git · GitHub · Postman · Vercel · Render · Linux' },
+    { name: 'Design', items: 'Figma · Canva · UI/UX · Wireframing · Prototyping' },
+    { name: 'Ship', items: 'Git · GitHub · Postman · Vercel · Netlify · Render · Linux' },
   ],
 };
 
