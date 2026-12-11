@@ -114,7 +114,7 @@ export function Archive() {
                 href={r.html_url}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="Open repo"
+                data-spot
                 className="group grid gap-1 py-5 transition-colors hover:bg-surface/60 sm:grid-cols-[minmax(0,16rem)_1fr_auto] sm:items-center sm:gap-6 sm:px-3"
               >
                 <span className="flex items-center gap-2 font-semibold group-hover:text-accent">
