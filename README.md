@@ -50,4 +50,5 @@ Python scripts need `pip install playwright pillow` and `python -m playwright in
 
 ## Deploy
 
-Vercel, framework preset "Vite": build `npm run build`, output `dist`.
+Netlify, configured in `netlify.toml`: build `npm run build`, publish `dist`, Node 22. Production deploys from the `Prajwal` branch.
+Live: https://jovial-yeot-54c7bd.netlify.app/
