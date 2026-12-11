@@ -45,7 +45,8 @@ export function SideQuests() {
             <article
               key={q.name}
               data-reveal
-              className="group rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/40 md:p-8"
+              data-spot
+              className="group rounded-2xl border border-line bg-surface p-6 md:p-8"
             >
               <div className="h-32 rounded-xl border border-line bg-bg/60 p-2">
                 <Art i={i} />

@@ -54,7 +54,7 @@ export function Contact() {
 
         <ul data-reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           <li className="bg-bg sm:col-span-2 lg:col-span-1">
-            <a href={person.phoneHref} className="group flex h-full items-center justify-between gap-4 p-6 hover:bg-surface">
+            <a href={person.phoneHref} data-spot className="group flex h-full items-center justify-between gap-4 p-6 hover:bg-surface">
               <span>
                 <span className="label block">Phone</span>
                 <span className="mt-1 block font-semibold">{person.phone}</span>
@@ -68,6 +68,7 @@ export function Contact() {
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
+                data-spot
                 className="group flex h-full items-center justify-between gap-4 p-6 hover:bg-surface"
               >
                 <span>

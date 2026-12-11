@@ -227,76 +227,66 @@ html.lenis body {
 }
 
 
-/* Custom cursor (fine pointers only; see Cursor.tsx). */
-.has-cursor,
-.has-cursor * {
-  cursor: none !important;
-}
-.has-cursor :is(input, textarea, select, [contenteditable='true']) {
-  cursor: text !important;
-}
-.cursor-layer > * {
+
+/* Pointer light (PointerFX.tsx): background glow + grid flashlight, and glass sheen on [data-spot]. */
+.pointer-glow {
   position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 70;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.25s;
-  will-change: transform;
+  transition: opacity 0.6s;
+  background:
+    radial-gradient(560px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--color-accent) 13%, transparent), transparent 65%),
+    radial-gradient(1000px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--color-signal) 5%, transparent), transparent 70%);
 }
-.cursor-visible .cursor-layer > * {
+.pointer-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 50%), #000, transparent 72%);
+}
+.pointer-glow.is-on {
   opacity: 1;
 }
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  box-shadow: 0 0 12px var(--color-accent);
+[data-spot] {
+  position: relative;
+  isolation: isolate;
 }
-.cursor-visible .cursor-dot[data-state='text'] {
+[data-spot]::before,
+[data-spot]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
   opacity: 0;
+  transition: opacity 0.35s;
 }
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  border-radius: 50%;
-  border: 1.5px solid color-mix(in oklab, var(--color-ink) 45%, transparent);
-  transition:
-    opacity 0.25s,
-    background-color 0.3s,
-    border-color 0.3s;
+[data-spot]::before {
+  z-index: -1;
+  background:
+    radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-accent) 17%, transparent), transparent 55%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 45%);
 }
-.cursor-ring[data-state='hover'] {
-  border-color: var(--color-accent);
-  background: color-mix(in oklab, var(--color-accent) 10%, transparent);
+/* Lit edge: a 1px ring masked out of a glow that sits under the pointer. */
+[data-spot]::after {
+  z-index: 1;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-accent) 85%, transparent), transparent 65%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
 }
-.cursor-ring[data-state='label'] {
-  border-color: transparent;
-  background: var(--color-ink);
-  box-shadow: 0 8px 30px -8px color-mix(in oklab, var(--color-accent) 60%, transparent);
+[data-spot][data-spot-on]::before,
+[data-spot][data-spot-on]::after {
+  opacity: 1;
 }
-.cursor-label {
-  display: grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  margin: -42px 0 0 -42px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: center;
-  line-height: 1.2;
-  color: var(--color-bg);
-}
-.cursor-visible .cursor-label:not([data-state='label']) {
-  opacity: 0;
-}
+
 .btn,
 [data-magnetic] {
   transition:

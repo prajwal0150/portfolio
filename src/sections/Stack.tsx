@@ -178,11 +178,10 @@ function Pit() {
   }, [near]);
 
   return (
-    <div ref={host} className="relative h-[420px] overflow-hidden rounded-3xl border border-line bg-surface md:h-[540px]">
+    <div ref={host} data-spot className="relative h-[420px] overflow-hidden rounded-3xl border border-line bg-surface md:h-[540px]">
       <canvas
         ref={canvas}
         className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
-        data-cursor="Drag"
         role="img"
         aria-label={`Tools I use: ${stack.balls.map((b) => b.label).join(', ')}`}
       />

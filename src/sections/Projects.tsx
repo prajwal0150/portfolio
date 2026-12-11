@@ -13,12 +13,12 @@ function Links({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap gap-3">
       {p.live && (
-        <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-accent" data-cursor="Open live">
+        <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-accent">
           Open live <Icon name="external" />
         </a>
       )}
       {p.repo && (
-        <a href={p.repo} target="_blank" rel="noreferrer" className="btn btn-ghost" data-cursor="Source">
+        <a href={p.repo} target="_blank" rel="noreferrer" className="btn btn-ghost">
           <Icon name="github" /> Source
         </a>
       )}
@@ -98,7 +98,7 @@ function Pinned() {
             ))}
           </div>
         </div>
-        <div className="absolute inset-y-0 right-0 w-[64%] [mask-image:linear-gradient(to_right,transparent,black_14%)]" data-cursor="Scroll">
+        <div className="absolute inset-y-0 right-0 w-[64%] [mask-image:linear-gradient(to_right,transparent,black_14%)]">
           <WebGLBoundary fallback={<StaticShot p={projects[active]} />}>
             <Suspense fallback={<StaticShot p={projects[active]} />}>
               <ProjectsScene items={projects} tier={tier} active={near} />
