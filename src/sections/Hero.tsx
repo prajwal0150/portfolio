@@ -89,7 +89,7 @@ export function Hero() {
   const heroLinks = links.filter((l) => l.hero);
 
   return (
-    <section id="top" ref={wrap} className={pinned ? 'relative h-[240vh]' : 'relative'} aria-label="Intro">
+    <section id="top" data-light="circuit" ref={wrap} className={pinned ? 'relative h-[240vh]' : 'relative'} aria-label="Intro">
       <div ref={stage} className="sticky top-0 h-svh min-h-[600px] overflow-hidden">
         <div className="absolute inset-0">
           {pinned ? (

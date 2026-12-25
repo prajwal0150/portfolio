@@ -227,8 +227,8 @@ function Scene({ tier, offsetX }: { tier: Tier; offsetX: number }) {
   const board = useRef<THREE.Group>(null);
   return (
     <>
-      <color attach="background" args={['#07080b']} />
-      <fog attach="fog" args={['#07080b', 9, 19]} />
+      <color attach="background" args={['#060a13']} />
+      <fog attach="fog" args={['#060a13', 9, 19]} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[4, 6, 5]} intensity={1.2} color="#dfe8ff" />
       <pointLight position={[offsetX, 1.2, 1.5]} intensity={6} distance={7} color={ACCENT} />

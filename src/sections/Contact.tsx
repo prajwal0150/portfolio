@@ -21,7 +21,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className="section border-t border-line" aria-labelledby="contact-h">
+    <section id="contact" data-light="bright" ref={ref} className="section border-t border-line" aria-labelledby="contact-h">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[60%] bg-[radial-gradient(50%_60%_at_50%_0%,color-mix(in_oklab,var(--color-accent)_12%,transparent),transparent)]" />
       <div className="shell relative">
         <p data-reveal className="label">08 · Contact</p>

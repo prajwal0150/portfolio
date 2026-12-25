@@ -34,7 +34,7 @@ function Art({ i }: { i: number }) {
 export function SideQuests() {
   const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} className="section border-t border-line" aria-labelledby="sq-h">
+    <section ref={ref} data-light="amber" className="section border-t border-line" aria-labelledby="sq-h">
       <div className="shell">
         <p data-reveal className="label">04 · Side quests</p>
         <h2 id="sq-h" data-reveal className="display mt-6 text-[clamp(2.2rem,5vw,4.5rem)]">
@@ -46,7 +46,7 @@ export function SideQuests() {
               key={q.name}
               data-reveal
               data-spot
-              className="group rounded-2xl border border-line bg-surface p-6 md:p-8"
+              className="group rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-md md:p-8"
             >
               <div className="h-32 rounded-xl border border-line bg-bg/60 p-2">
                 <Art i={i} />

@@ -22,7 +22,7 @@ export function Process() {
   }, []);
 
   return (
-    <section ref={ref} className="section border-t border-line" aria-labelledby="process-h">
+    <section ref={ref} data-light="blue" className="section border-t border-line" aria-labelledby="process-h">
       <div className="shell">
         <p data-reveal className="label">07 · Process</p>
         <h2 id="process-h" data-reveal className="display mt-6 text-[clamp(2.6rem,7vw,6.5rem)]">

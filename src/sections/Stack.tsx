@@ -178,7 +178,7 @@ function Pit() {
   }, [near]);
 
   return (
-    <div ref={host} data-spot className="relative h-[420px] overflow-hidden rounded-3xl border border-line bg-surface md:h-[540px]">
+    <div ref={host} data-spot className="relative h-[420px] overflow-hidden rounded-3xl border border-line bg-surface/65 backdrop-blur-md md:h-[540px]">
       <canvas
         ref={canvas}
         className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
@@ -193,7 +193,7 @@ function Pit() {
 export function Stack() {
   const ref = useReveal<HTMLElement>();
   return (
-    <section id="stack" ref={ref} className="section" aria-labelledby="stack-h">
+    <section id="stack" data-light="gold" ref={ref} className="section" aria-labelledby="stack-h">
       <div className="shell">
         <p data-reveal className="label">06 · Stack</p>
         <h2 id="stack-h" data-reveal className="display mt-6 text-[clamp(2.6rem,7vw,6.5rem)]">

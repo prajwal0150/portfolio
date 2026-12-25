@@ -150,7 +150,7 @@ export function Projects() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }, []);
   return (
-    <section id="work" ref={ref} className="relative border-t border-line pt-24 md:pt-32" aria-labelledby="work-h">
+    <section id="work" data-light="teal" ref={ref} className="relative border-t border-line pt-24 md:pt-32" aria-labelledby="work-h">
       <div className="shell px-5 md:px-14">
         <p data-reveal className="label">03 · Selected work</p>
         <h2 id="work-h" data-reveal className="display mt-6 max-w-[14ch] text-[clamp(2.6rem,7vw,6.5rem)]">

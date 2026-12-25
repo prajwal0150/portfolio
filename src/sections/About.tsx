@@ -26,7 +26,7 @@ export function About() {
   }, []);
 
   return (
-    <section id="about" ref={ref} className="section">
+    <section id="about" data-light="violet" ref={ref} className="section">
       <div className="shell">
         <p data-reveal className="label">
           01 · About
