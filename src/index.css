@@ -48,13 +48,13 @@
 
 /* Aqua preset: accent teal, signal periwinkle, ice gold, on ink navy. */
 @theme {
-  --color-bg: #060a13;
-  --color-surface: #0c121e;
-  --color-raise: #131b29;
+  --color-bg: #0a1228;
+  --color-surface: #111b36;
+  --color-raise: #18233f;
   --color-ink: #e8ecf1;
   --color-muted: #9aa3b2;
   --color-dim: #7a8597;
-  --color-line: #1c2636;
+  --color-line: #1f2b4a;
   --color-accent: #2ee6c5;
   --color-accent-deep: #0f8f7a;
   --color-signal: #8b9cff;
@@ -265,13 +265,13 @@ html.lenis body {
   pointer-events: none;
   background:
     radial-gradient(120% 80% at 50% 110%, color-mix(in oklab, var(--a2) 10%, transparent), transparent 60%),
-    linear-gradient(180deg, #060a13 0%, #070c17 55%, #060a13 100%);
+    linear-gradient(180deg, #0a1228 0%, #0c1530 55%, #0a1228 100%);
 }
 .aurora::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(140% 100% at 50% 40%, transparent 55%, rgba(3, 5, 10, 0.65) 100%);
+  background: radial-gradient(140% 100% at 50% 40%, transparent 55%, rgba(5, 9, 22, 0.6) 100%);
 }
 .aurora-field {
   position: absolute;
