@@ -79,7 +79,7 @@ export function Build() {
   };
 
   return (
-    <section ref={ref} className="section border-t border-line" onPointerMove={move} aria-labelledby="build-h">
+    <section ref={ref} data-light="blue" className="section border-t border-line" onPointerMove={move} aria-labelledby="build-h">
       <div className="shell">
         <div className="flex items-end justify-between gap-6">
           <p data-reveal className="label">02 · What I build</p>

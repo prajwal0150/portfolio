@@ -25,15 +25,36 @@
   font-display: swap;
 }
 
-/* Aqua preset: accent teal, signal periwinkle, ice gold, on near-black. */
+@property --a1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2ee6c5;
+}
+@property --a2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5b8cff;
+}
+@property --a3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffd36e;
+}
+@property --ai {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Aqua preset: accent teal, signal periwinkle, ice gold, on ink navy. */
 @theme {
-  --color-bg: #07080b;
-  --color-surface: #0d1015;
-  --color-raise: #131820;
+  --color-bg: #060a13;
+  --color-surface: #0c121e;
+  --color-raise: #131b29;
   --color-ink: #e8ecf1;
   --color-muted: #9aa3b2;
-  --color-dim: #5f6878;
-  --color-line: #1e242e;
+  --color-dim: #7a8597;
+  --color-line: #1c2636;
   --color-accent: #2ee6c5;
   --color-accent-deep: #0f8f7a;
   --color-signal: #8b9cff;
@@ -50,6 +71,11 @@
   html {
     overflow-x: clip;
     background: var(--color-bg);
+    transition:
+      --a1 1.6s var(--ease-out-expo),
+      --a2 1.6s var(--ease-out-expo),
+      --a3 1.6s var(--ease-out-expo),
+      --ai 1.6s var(--ease-out-expo);
     color: var(--color-ink);
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
@@ -228,6 +254,83 @@ html.lenis body {
 
 
 
+
+/* Page lighting (Aurora.tsx): four soft light fields in the section's mood, drifting slowly and
+   leaning away from the pointer. Painted with gradients only; motion is transform/translate. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% 110%, color-mix(in oklab, var(--a2) 10%, transparent), transparent 60%),
+    linear-gradient(180deg, #060a13 0%, #070c17 55%, #060a13 100%);
+}
+.aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(140% 100% at 50% 40%, transparent 55%, rgba(3, 5, 10, 0.65) 100%);
+}
+.aurora-field {
+  position: absolute;
+  border-radius: 50%;
+  opacity: calc(var(--ai) * var(--o, 0.2));
+  translate: calc(var(--px, 0) * var(--d, -40px)) calc(var(--py, 0) * var(--d, -40px));
+  transition: translate 1.4s var(--ease-out-expo), opacity 1.6s var(--ease-out-expo);
+  will-change: transform;
+}
+.aurora-field.f1 {
+  --o: 0.26;
+  --d: -60px;
+  width: 75vmax;
+  height: 75vmax;
+  left: -22vmax;
+  top: -28vmax;
+  background: radial-gradient(closest-side, var(--a1), transparent);
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.aurora-field.f2 {
+  --o: 0.2;
+  --d: -90px;
+  width: 65vmax;
+  height: 65vmax;
+  right: -24vmax;
+  top: 18vh;
+  background: radial-gradient(closest-side, var(--a2), transparent);
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+.aurora-field.f3 {
+  --o: 0.14;
+  --d: -120px;
+  width: 50vmax;
+  height: 50vmax;
+  left: 22vw;
+  bottom: -26vmax;
+  background: radial-gradient(closest-side, var(--a3), transparent);
+  animation: drift-c 22s ease-in-out infinite alternate;
+}
+.aurora-field.f4 {
+  --o: 0.1;
+  --d: 50px;
+  width: 40vmax;
+  height: 40vmax;
+  left: 40vw;
+  top: 30vh;
+  background: radial-gradient(closest-side, var(--a1), transparent);
+  animation: drift-b 38s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift-a {
+  to { transform: translate3d(14vw, 10vh, 0) scale(1.12); }
+}
+@keyframes drift-b {
+  to { transform: translate3d(-12vw, 14vh, 0) scale(0.9); }
+}
+@keyframes drift-c {
+  to { transform: translate3d(-16vw, -12vh, 0) scale(1.18); }
+}
+
 /* Pointer light (PointerFX.tsx): background glow + grid flashlight, and glass sheen on [data-spot]. */
 .pointer-glow {
   position: fixed;
@@ -237,7 +340,7 @@ html.lenis body {
   opacity: 0;
   transition: opacity 0.6s;
   background:
-    radial-gradient(560px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--color-accent) 13%, transparent), transparent 65%),
+    radial-gradient(560px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--a1) 14%, transparent), transparent 65%),
     radial-gradient(1000px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--color-signal) 5%, transparent), transparent 70%);
 }
 .pointer-glow::after {

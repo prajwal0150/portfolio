@@ -64,7 +64,7 @@ export function Archive() {
   );
 
   return (
-    <section ref={ref} className="section border-t border-line" aria-labelledby="archive-h">
+    <section ref={ref} data-light="dusk" className="section border-t border-line" aria-labelledby="archive-h">
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>

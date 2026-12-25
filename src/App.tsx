@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Header } from './components/Header';
 import { PointerFX } from './components/PointerFX';
+import { Aurora } from './components/Aurora';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Build } from './sections/Build';
@@ -26,6 +27,7 @@ export default function App() {
 
   return (
     <>
+      <Aurora />
       <Header />
       <main id="main">
         <Hero />
